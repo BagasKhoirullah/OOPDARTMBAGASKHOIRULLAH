@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Laporan OOP Dart - Premium</title>
+
+<style>
+:root{
+  --primary:#2a5298;
+  --dark-bg:#121212;
+  --light-bg:#f4f6f9;
+  --card-light:white;
+  --card-dark:#1e1e1e;
+  --text-light:#333;
+  --text-dark:#f1f1f1;
+}
+
+body{
+  margin:0;
+  font-family:'Segoe UI',sans-serif;
+  background:var(--light-bg);
+  color:var(--text-light);
+  scroll-behavior:smooth;
+  transition:0.3s;
+}
+
+body.dark{
+  background:var(--dark-bg);
+  color:var(--text-dark);
+}
+
+nav{
+  position:fixed;
+  width:100%;
+  background:var(--primary);
+  padding:15px 0;
+  text-align:center;
+  z-index:1000;
+}
+
+nav a{
+  color:white;
+  text-decoration:none;
+  margin:0 15px;
+  font-weight:bold;
+}
+
+nav button{
+  background:white;
+  border:none;
+  padding:5px 10px;
+  border-radius:5px;
+  cursor:pointer;
+}
+
+header{
+  text-align:center;
+  padding:120px 20px 60px;
+  background:linear-gradient(135deg,#1e3c72,#2a5298);
+  color:white;
+}
+
+.container{
+  width:90%;
+  max-width:1200px;
+  margin:auto;
+}
+
+.section{
+  margin:60px 0;
+  padding:30px;
+  border-radius:15px;
+  background:var(--card-light);
+  box-shadow:0 10px 25px rgba(0,0,0,0.15);
+  opacity:0;
+  transform:translateY(50px);
+  transition:all 0.6s ease;
+}
+
+body.dark .section{
+  background:var(--card-dark);
+}
+
+.section.show{
+  opacity:1;
+  transform:translateY(0);
+}
+
+.flex{
+  display:flex;
+  flex-wrap:wrap;
+  gap:20px;
+  align-items:center;
+}
+
+.swap{
+  flex-direction:row-reverse;
+}
+
+.code-box{
+  flex:1;
+  min-width:300px;
+}
+
+pre{
+  background:#1e1e1e;
+  color:#00ff88;
+  padding:15px;
+  border-radius:10px;
+  overflow-x:auto;
+}
+
+iframe{
+  flex:1;
+  min-width:300px;
+  height:350px;
+  border-radius:10px;
+  border:2px solid var(--primary);
+}
+
+button.run{
+  margin-top:15px;
+  padding:10px 20px;
+  border:none;
+  background:var(--primary);
+  color:white;
+  border-radius:8px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+button.run:hover{
+  background:#1e3c72;
+}
+
+footer{
+  text-align:center;
+  padding:30px;
+  margin-top:60px;
+  background:var(--primary);
+  color:white;
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+  <a href="#class">Class</a>
+  <a href="#constructor">Constructor</a>
+  <a href="#validasi">Validasi</a>
+  <a href="#encapsulation">Encapsulation</a>
+  <a href="#named">Named</a>
+  <button onclick="toggleMode()">🌙</button>
+</nav>
+
+<header>
+  <h1>LAPORAN OOP DART</h1>
+  <p>M. Bagas Khoirullah - 251410016</p>
+</header>
+
+<div class="container">
+
+<div class="section" id="class">
+<h2>1. Class & Object</h2>
+<div class="flex">
+<div class="code-box">
+<pre><code>
+class Car {
+  String? model;
+  String? color;
+
+  void start() {
+    print('Car started!');
+  }
+
+  void stop() {
+    print('Car stopped!');
+  }
+}
+</code></pre>
+<a href="https://dartpad.dev/ec0b7406761a512ab4dd05ea42c8f90c" target="_blank">
+<button class="run">Run Code</button>
+</a>
+</div>
+<iframe src="https://dartpad.dev/ec0b7406761a512ab4dd05ea42c8f90c"></iframe>
+</div>
+</div>
+
+<div class="section" id="constructor">
+<h2>2. Constructor</h2>
+<div class="flex swap">
+<div class="code-box">
+<pre><code>
+Car(this.model, this.color);
+</code></pre>
+<a href="https://dartpad.dev/bdc56ffa40b7eea63abfc2030b587a4c" target="_blank">
+<button class="run">Run Code</button>
+</a>
+</div>
+<iframe src="https://dartpad.dev/bdc56ffa40b7eea63abfc2030b587a4c"></iframe>
+</div>
+</div>
+
+<div class="section" id="validasi">
+<h2>3. Validasi Data</h2>
+<div class="flex">
+<div class="code-box">
+<pre><code>
+if (ipk < 0.0 || ipk > 4.0) {
+  throw ArgumentError('IPK harus 0.0 - 4.0');
+}
+</code></pre>
+<a href="https://dartpad.dev/c68517512487cf565f6e3691113ed8a7" target="_blank">
+<button class="run">Run Code</button>
+</a>
+</div>
+<iframe src="https://dartpad.dev/c68517512487cf565f6e3691113ed8a7"></iframe>
+</div>
+</div>
+
+<div class="section" id="encapsulation">
+<h2>4. Encapsulation</h2>
+<div class="flex swap">
+<div class="code-box">
+<pre><code>
+String _name;
+String getName() => _name;
+</code></pre>
+<a href="https://dartpad.dev/23a0b5308e42a5af5b7712c426da6cf3" target="_blank">
+<button class="run">Run Code</button>
+</a>
+</div>
+<iframe src="https://dartpad.dev/23a0b5308e42a5af5b7712c426da6cf3"></iframe>
+</div>
+</div>
+
+<div class="section" id="named">
+<h2>5. Named Parameter</h2>
+<div class="flex">
+<div class="code-box">
+<pre><code>
+Produk({
+  required this.id,
+  required this.nama,
+  required this.harga,
+});
+</code></pre>
+<a href="https://dartpad.dev/074198f7555c208bbd052b31be794bf3" target="_blank">
+<button class="run">Run Code</button>
+</a>
+</div>
+<iframe src="https://dartpad.dev/074198f7555c208bbd052b31be794bf3"></iframe>
+</div>
+</div>
+
+</div>
+
+<footer>
+  © 2026 - Laporan OOP Dart | Teknik Informatika
+</footer>
+
+<script>
+function toggleMode(){
+  document.body.classList.toggle("dark");
+}
+
+const sections=document.querySelectorAll(".section");
+window.addEventListener("scroll",()=>{
+  sections.forEach(sec=>{
+    const top=sec.getBoundingClientRect().top;
+    if(top<window.innerHeight-100){
+      sec.classList.add("show");
+    }
+  });
+});
+</script>
+
+</body>
+</html>
