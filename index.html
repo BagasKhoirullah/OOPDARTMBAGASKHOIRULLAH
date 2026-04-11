@@ -3,279 +3,1021 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Laporan OOP Dart - Premium</title>
+
+<title>Resume OOP Dart - Polimorfisme dan Abstraksi</title>
 
 <style>
-:root{
-  --primary:#2a5298;
-  --dark-bg:#121212;
-  --light-bg:#f4f6f9;
-  --card-light:white;
-  --card-dark:#1e1e1e;
-  --text-light:#333;
-  --text-dark:#f1f1f1;
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,sans-serif;
 }
 
 body{
-  margin:0;
-  font-family:'Segoe UI',sans-serif;
-  background:var(--light-bg);
-  color:var(--text-light);
-  scroll-behavior:smooth;
-  transition:0.3s;
+background:#0f172a;
+color:#e2e8f0;
 }
 
-body.dark{
-  background:var(--dark-bg);
-  color:var(--text-dark);
+/* PROGRESS */
+
+#progress{
+position:fixed;
+top:0;
+left:0;
+height:4px;
+background:#38bdf8;
+width:0%;
+z-index:5000;
 }
 
-nav{
-  position:fixed;
-  width:100%;
-  background:var(--primary);
-  padding:15px 0;
-  text-align:center;
-  z-index:1000;
+/* MENU */
+
+.menu-btn{
+position:fixed;
+top:15px;
+left:15px;
+font-size:22px;
+background:#38bdf8;
+border:none;
+padding:6px 12px;
+border-radius:6px;
+cursor:pointer;
+z-index:4000;
+display:none;
 }
 
-nav a{
-  color:white;
-  text-decoration:none;
-  margin:0 15px;
-  font-weight:bold;
+/* SIDEBAR */
+
+.sidebar{
+width:260px;
+height:100%;
+background:#020617;
+padding:25px;
+position:fixed;
+left:0;
+top:0;
+overflow:auto;
+border-right:1px solid #1e293b;
+transition:0.3s;
+z-index:3000;
 }
 
-nav button{
-  background:white;
-  border:none;
-  padding:5px 10px;
-  border-radius:5px;
-  cursor:pointer;
+.sidebar h2{
+color:#38bdf8;
+margin-bottom:15px;
+}
+
+.sidebar input{
+width:100%;
+padding:8px;
+margin-bottom:15px;
+border-radius:6px;
+border:none;
+background:#0f172a;
+color:white;
+}
+
+.sidebar a{
+display:block;
+padding:10px;
+margin-bottom:6px;
+text-decoration:none;
+color:#cbd5f5;
+border-radius:6px;
+transition:0.2s;
+}
+
+.sidebar a:hover{
+background:#1e293b;
+}
+
+/* CONTENT */
+
+.content{
+max-width:900px;
+margin-left:260px;
+padding:40px;
 }
 
 header{
-  text-align:center;
-  padding:120px 20px 60px;
-  background:linear-gradient(135deg,#1e3c72,#2a5298);
-  color:white;
+margin-bottom:40px;
 }
 
-.container{
-  width:90%;
-  max-width:1200px;
-  margin:auto;
+header h1{
+font-size:34px;
+color:#38bdf8;
 }
 
-.section{
-  margin:60px 0;
-  padding:30px;
-  border-radius:15px;
-  background:var(--card-light);
-  box-shadow:0 10px 25px rgba(0,0,0,0.15);
-  opacity:0;
-  transform:translateY(50px);
-  transition:all 0.6s ease;
+.identity{
+margin-top:6px;
+opacity:0.8;
 }
 
-body.dark .section{
-  background:var(--card-dark);
+/* CARD */
+
+.card{
+background:#020617;
+border:1px solid #1e293b;
+border-radius:10px;
+padding:20px;
+margin-top:15px;
+transition:0.25s;
 }
 
-.section.show{
-  opacity:1;
-  transform:translateY(0);
-}
-
-.flex{
-  display:flex;
-  flex-wrap:wrap;
-  gap:20px;
-  align-items:center;
-}
-
-.swap{
-  flex-direction:row-reverse;
-}
-
-.code-box{
-  flex:1;
-  min-width:300px;
+.card:hover{
+transform:translateY(-5px);
+box-shadow:0 10px 30px rgba(0,0,0,0.4);
 }
 
 pre{
-  background:#1e1e1e;
-  color:#00ff88;
-  padding:15px;
-  border-radius:10px;
-  overflow-x:auto;
+background:#0f172a;
+padding:15px;
+border-radius:8px;
+overflow:auto;
+margin-top:10px;
 }
 
-iframe{
-  flex:1;
-  min-width:300px;
-  height:350px;
-  border-radius:10px;
-  border:2px solid var(--primary);
+/* BUTTON */
+
+.btn{
+margin-top:10px;
+padding:8px 14px;
+border:none;
+border-radius:6px;
+background:#38bdf8;
+cursor:pointer;
 }
 
-button.run{
-  margin-top:15px;
-  padding:10px 20px;
-  border:none;
-  background:var(--primary);
-  color:white;
-  border-radius:8px;
-  cursor:pointer;
-  font-weight:bold;
+/* POPUP */
+
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.9);
+justify-content:center;
+align-items:center;
+z-index:6000;
 }
 
-button.run:hover{
-  background:#1e3c72;
+.modal-content{
+width:90%;
+height:90%;
+background:#020617;
+border-radius:10px;
+padding:20px;
+display:flex;
+flex-direction:column;
 }
 
-footer{
-  text-align:center;
-  padding:30px;
-  margin-top:60px;
-  background:var(--primary);
-  color:white;
+.modal-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-bottom:10px;
 }
+
+#dartpadFrame{
+flex:1;
+border:none;
+border-radius:8px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px){
+
+.menu-btn{
+display:block;
+}
+
+.sidebar{
+transform:translateX(-100%);
+}
+
+.sidebar.active{
+transform:translateX(0);
+}
+
+.content{
+margin-left:0;
+padding:70px 25px;
+}
+
+}
+
 </style>
 </head>
 
 <body>
 
-<nav>
-  <a href="#class">Class</a>
-  <a href="#constructor">Constructor</a>
-  <a href="#validasi">Validasi</a>
-  <a href="#encapsulation">Encapsulation</a>
-  <a href="#named">Named</a>
-  <button onclick="toggleMode()">🌙</button>
-</nav>
+<div id="progress"></div>
+
+<button class="menu-btn" onclick="toggleMenu()">☰</button>
+
+<div class="sidebar">
+
+<h2>Daftar Isi</h2>
+
+<input type="text" placeholder="Cari..." onkeyup="searchMenu(this)">
+
+<a href="#review">Review Sesi 3 – Pewarisan</a>
+<a href="#pengantarpolimorfisme">Pengantar Polimorfisme</a>
+<a href="#polimorfisme">Polimorfisme dengan Inheritance</a>
+<a href="#manfaat">Manfaat Polimorfisme</a>
+<a href="#is">is dan as Operator</a>
+<a href="#praktik1">Praktik 1 – Polimorfisme dengan List</a>
+<a href="#pengantarabstraksi">Pengantar Abstraksi</a>
+<a href="#abstractclass">Abstract Class</a>
+<a href="#abstractmethod">Abstract Method</a>
+<a href="#interface">Interface di Dart</a>
+<a href="#perbedaan">Perbedaan extends vs implements</a>
+<a href="#static">Static Members dan Method</a>
+<a href="#praktik2">Praktik 2 – Sistem Pembayaran</a>
+<a href="#studi">Studi Kasus: Sistem Bentuk Geometri</a>
+<a href="#ringkasan">Ringkasan</a>
+<a href="#latihan">Latihan</a>
+<a href="#challange">Challenge</a>
+
+</div>
+
+<div class="content">
 
 <header>
-  <h1>LAPORAN OOP DART</h1>
-  <p>M. Bagas Khoirullah - 251410016</p>
+
+<h1>Polimorfisme dan Abstraksi</h1>
+<p>Resume Materi OOP Dart - Sesi 4</p>
+
+<div class="identity">
+Nama: <b>M. Bagas Khoirullah</b> | NIM: <b>251410016</b>
+</div>
+
 </header>
 
-<div class="container">
+<section id="review">
 
-<div class="section" id="class">
-<h2>1. Class & Object</h2>
-<div class="flex">
-<div class="code-box">
-<pre><code>
-class Car {
-  String? model;
-  String? color;
+<h2>Review Sesi 3 – Pewarisan</h2>
 
+<div class="card">
+
+<ul>
+<li>Inheritance: extends keyword</li>
+<li>super() untuk panggil constructor parent</li>
+<li>@override untuk override method</li>
+<li>Contoh cepat:</li>
+</ul>
+
+<pre id="code1">
+class Hewan {
+  void bersuara() => print('...');
+}
+class Kucing extends Hewan {
+  @override
+  void bersuara() => print('Meong');
+}
+</pre>
+  
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/47f23704bb3066547b7180638068c39c')">Jalankan di DartPad</button>
+  
+</div>
+
+</section>
+
+<section id="pengantarpolimorfisme">
+
+<h2>Pengantar Polimorfisme</h2>
+
+<div class="card">
+
+<p><b>Arti:</b> "Banyak bentuk" (poly = banyak, morph = bentuk)</p>
+
+<p><b>Konsep:</b> Objek dari subclass dapat diperlakukan sebagai objek dari superclass.</p>
+
+<p><b>Contoh:</b> Kucing, Anjing, dan Burung adalah Hewan.</p>
+
+<ul>
+<li>Compile-time polymorphism: Method overloading (tidak didukung Dart)</li>
+<li>Runtime polymorphism: Method overriding (didukung Dart)</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="polimorfisme">
+
+<h2>Polimorfisme dengan Inheritance</h2>
+
+<div class="card">
+
+<ul>
+  
+<li>Referensi tipe parent dapat menampung objek child</li>
+
+</ul>
+
+<pre>
+class Bentuk {
+  void gambar() => print('Menggambar bentuk');
+}
+class Lingkaran extends Bentuk {
+  @override
+  void gambar() => print('Menggambar lingkaran');
+}
+class Persegi extends Bentuk {
+  @override
+  void gambar() => print('Menggambar persegi');
+}
+void main() {
+  Bentuk bentuk1 = Lingkaran();  // Polimorfisme
+  Bentuk bentuk2 = Persegi();    // Polimorfisme
+  bentuk1.gambar();  // Output: Menggambar lingkaran
+  bentuk2.gambar();  // Output: Menggambar persegi
+}
+
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/2633247ab6cdeebf047c66eb1121b66d')">Jalankan di DartPad</button>
+</div>
+
+</section>
+
+<section id="manfaat">
+
+<h2>Manfaat Polimorfisme</h2>
+
+<div class="card">
+
+<ul>
+<li>Fleksibilitas: Kode dapat bekerja dengan berbagai tipe</li>
+<li>Extensibility: Mudah menambah tipe baru</li>
+<li>Code Reusability: Method umum di superclass</li>
+<li>Maintainability: Perubahan mudah dikelola</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="is">
+
+<h2>is dan as Operator</h2>
+
+<div class="card">
+
+<ul>
+<li>is : Mengecek tipe objek</li>
+<li>as : Casting tipe objek</li>
+</ul>
+  
+<pre id="code4">
+class Kendaraan {}
+class Mobil extends Kendaraan {
+  void klakson() => print('Tin!');
+}
+
+void main() {
+  Kendaraan k = Mobil();
+  if (k is Mobil) {           // Cek tipe
+    (k as Mobil).klakson();  // Casting
+  }
+  
+  // Safe casting dengan as?
+  (k as Mobil?)?.klakson();
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/4d6d6e8ea7c0347c5d1988fb80f49f922df688757')">Jalankan di DartPad</button>
+
+</div>
+
+</section>
+
+<section id="praktik1">
+
+<h2>Praktik 1 – Polimorfisme dengan List</h2>
+
+<div class="card">
+
+<ul>
+<li>Buat list <b>List&lt;Hewan&gt;</b></li>
+<li>Tambahkan berbagai objek subclass (Kucing , Anjing , Burung )</li>
+<li>Loop list, panggil method bersuara()</li>
+</ul>
+
+<pre id="code4">
+class Hewan {
+  void bersuara() {
+    print("Hewan bersuara");
+  }
+}
+
+class Kucing extends Hewan {
+  @override
+  void bersuara() {
+    print("Meong");
+  }
+}
+
+class Anjing extends Hewan {
+  @override
+  void bersuara() {
+    print("Guk guk");
+  }
+}
+
+class Burung extends Hewan {
+  @override
+  void bersuara() {
+    print("Cuit cuit");
+  }
+}
+
+void main() {
+  // List bertipe Hewan (polimorfisme)
+  List<Hewan> daftarHewan = [
+    Kucing(),
+    Anjing(),
+    Burung()
+  ];
+
+  // Loop dan panggil method
+  for (var hewan in daftarHewan) {
+    hewan.bersuara();
+  }
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/3d3b03098a706a1b16d9ac71f10b6b81')">Jalankan di DartPad</button>
+
+</div>
+
+</section>
+
+<section id="pengantarabstraksi">
+
+<h2>Pengantar Abstraksi</h2>
+
+<div class="card">
+
+<p>
+Konsep: Menyembunyikan detail implementasi, hanya menunjukkan 
+<span class="highlight">fungsionalitas</span>.
+</p>
+
+<p><b>Tujuan:</b></p>
+
+<ul>
+<li>Fokus pada <span class="highlight">"apa"</span> bukan "bagaimana"</li>
+<li>Menjadi kontrak yang harus dipenuhi</li>
+<li>Memberikan fleksibilitas implementasi</li>
+</ul>
+
+<p>
+Cara di Dart: menggunakan <span class="highlight">abstract class</span> dan <span class="highlight">interface</span>
+</p>
+
+</div>
+
+</section>
+
+<section id="abstractclass">
+
+<h2>Abstract Class</h2>
+
+<div class="card">
+ 
+<ul>
+<li>Tidak bisa diinstansiasi langsung</li>
+<li>Dapat memiliki method abstract (tanpa implementasi) dan concrete (dengan implementasi)</li>
+</ul>
+
+<pre id="code7">
+abstract class Kendaraan {
+  String? merk;  // Field concrete
+  
+  void start();  // Method abstract
+  
+  void stop() {  // Method concrete
+    print('Kendaraan berhenti');
+  }
+}
+class Mobil extends Kendaraan {
+  @override
   void start() {
-    print('Car started!');
+    print('Mobil $merk menyala');
+  }
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/dbc8c2f3553354c1f47fae10805ea8c9')">Jalankan di DartPad</button>
+  
+</div>
+
+</section>
+
+<section id="abstractmethod">
+
+<h2>Abstract Method</h2>
+
+<div class="card">
+
+<ul>
+<li>Method tanpa body (implementasi)</li>
+<li>Harus di-override di subclass</li>
+</ul>
+
+<pre id="code8">
+abstract class AlatMusik {
+  void mainkan();  // Abstract method
+  
+  void info() {    // Concrete method
+  print('Ini adalah alat musik');
+  }
+}
+  
+class Gitar extends AlatMusik {
+  @override
+  void mainkan() {
+    print('Jreng jreng...');
+  }
+}
+
+</pre>
+  
+<button class="btn" onclick="openDartpad('https://dartpad.dev/8792345f37f8b810579d9358291879a9')">Jalankan di DartPad</button>
+
+</div>
+
+</section>
+
+<section id="interface">
+
+<h2>Interface di Dart</h2>
+
+<div class="card">
+
+<ul>
+<li>Fakta: sejak Dart 3.0 dart punya keyword interface</li>
+<li>Cara: Semua interface class adalah implicit interface</li>
+<li>Gunakan implements untuk mengimplementasi interface</li>
+</ul>
+  
+<pre id="code9">
+interface class Flyable {
+  void terbang() => print('Terbang...');
+}
+  
+class Bird implements Flyable {
+  @override
+  void terbang() => print('Burung terbang tinggi');
+}
+  
+  class Plane implements Flyable {
+    @override
+    void terbang() => print('Pesawat terbang cepat');
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/cdffb718bb11b7c5206a0290d023f00a')">Jalankan di DartPad</button>
+
+</div>
+
+</section>
+
+<section id="perbedaan">
+
+<h2>Perbedaan extends vs implements</h2>
+  
+<div class="card">
+  
+<table>
+<tr>
+<th>Aspect</th>
+<th>extends</th>
+<th>implements</th>
+</tr>
+
+<tr>
+<td>Hubungan</td>
+<td>"is-a"</td>
+<td>"can-do"</td>
+</tr>
+
+<tr>
+<td>Inheritance</td>
+<td>Mewarisi implementasi</td>
+<td>Hanya kontrak</td>
+</tr>
+
+<tr>
+<td>Method</td>
+<td>Bisa concrete/abstract</td>
+<td>Semua harus di-implement</td>
+</tr>
+
+<tr>
+<td>Inheritance Type</td>
+<td>Single inheritance</td>
+<td>Multiple inheritance</td>
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+<section id="static">
+
+<h2>Static Members dan Method</h2>
+
+<div class="card">
+
+<ul>
+<li>Static members adalah properti atau method yang dimiliki oleh class itu
+sendiri, bukan oleh objek class. Static member diakses langsung melalui
+class name.</li>
+<li>Properti dan method static sangat berguna untuk membuat utility class
+atau menyimpan konstanta yang terkait dengan class, sehingga dapat diakses
+langsung tanpa perlu membuat objek.</li>
+</ul>
+
+<pre id="code10">
+class MathUtils {
+  static double pi = 3.14;
+  static int add(int x, int y) {
+    return x + y;
+  }
+}
+  
+void main() {
+  print('Nilai pi : ${MathUtils.pi}');
+  print('Result : ${MathUtils.add(10, 20)}');
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/b6a39b299b3a6e7a9339cfd2c5ac5a57')">Jalankan di DartPad</button>
+
+</div>
+
+</section>
+
+<section id="praktik2">
+
+<h2>Praktik 2 – Sistem Pembayaran</h2>
+
+<div class="card">
+
+<pre id="code10">
+abstract class MetodePembayaran {
+  void bayar(double jumlah);
+}
+  
+class KartuKredit implements MetodePembayaran {
+  @override
+  void bayar(double jumlah) {
+  print('Bayar $jumlah dengan Kartu Kredit');
+  }
+}
+  
+class EWallet implements MetodePembayaran {
+  @override
+  void bayar(double jumlah) {
+  print('Bayar $jumlah dengan E-Wallet');
+  }
+}
+  
+class Tunai implements MetodePembayaran {
+  @override
+  void bayar(double jumlah) {
+  print('Bayar $jumlah dengan Tunai');
+  }
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/730c0b110511eb998407b0b226399e64')">Jalankan di DartPad</button>
+
+</div>
+
+</section>
+
+<section id="studi">
+
+<h2>Studi Kasus: Sistem Bentuk Geometri</h2>
+
+<div class="card">
+<pre id="code7">
+abstract class Bentuk {
+  double hitungLuas();
+  double hitungKeliling();
+  
+  void info() {
+    print('Luas: ${hitungLuas()}, Keliling: ${hitungKeliling()}');
+  }
+}
+  
+class Persegi implements Bentuk {
+  double sisi;
+  Persegi(this.sisi);
+  
+  @override
+  double hitungLuas() => sisi * sisi;
+  
+  @override
+  double hitungKeliling() => 4 * sisi;
+  
+  @override
+  void info() {
+    print('Persegi dengan sisi ${sisi} memiliki luas ${hitungLuas()} dan keliling ${hitungKeliling()}.');
+  }
+}
+  
+class Lingkaran implements Bentuk {
+  double radius;
+  Lingkaran(this.radius);
+  
+  @override
+  double hitungLuas() => 3.14 * radius * radius;
+  
+  @override
+  double hitungKeliling() => 2 * 3.14 * radius;
+}
+  
+@override
+void info() {
+print('Lingkaran dengan radius ${radius} memiliki luas ${hitungLuas()} dan keliling ${hitungKeliling()}.');
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/742e594cea0f62da9ce99248e30d6f0e')">Jalankan di DartPad</button>
+
+</div>
+
+</section>
+
+<section id="ringkasan">
+
+<h2>Ringkasan</h2>
+
+<div class="card">
+
+<ul>
+<li>Polimorfisme: Objek child dapat diperlakukan sebagai parent</li>
+<li>Abstract class: Template dengan method abstract/concrete</li>
+<li>Interface: Kontrak yang harus diimplementasi</li>
+<li>Multiple inheritance: mewarisi fungsi dari dua atau lebih hierarki class yang berbeda</li>
+</ul>
+
+</div>
+
+</section>
+
+<section id="latihan">
+
+<h2>Latihan:</h2>
+
+<div class="card">
+
+<ul>
+<li>1. Buat abstract/interface class bekerja() Pekerja dengan method abstract/non abstract</li>
+<li>2. Buat 3 class yang mengimplementasi: Programmer , Dokter , Guru</li>
+<li>3. Buat list List<Pekerja> dan demonstrasikan polimorfisme</li>
+<li>4. buat class "Tablet" (Mewarisi komputer,Kamera dan Telepon)</li>
+<li>5. Buat class MathUtils dengan static methods untuk factorial, cek bilangan prima, Membulatkan double ke desimal tertentu, Menghasilkan bilangan acak 
+    integer dan double dalam range [min, max], Menghitung rata-rata dari list angka, dan Menghitung median dari list angka</li>
+</ul>
+
+<pre>
+// 1–3. Abstract + Polimorfisme
+abstract class Pekerja {
+  void bekerja();
+}
+
+class Programmer implements Pekerja {
+  void bekerja() => print("Programmer coding");
+}
+
+class Dokter implements Pekerja {
+  void bekerja() => print("Dokter memeriksa pasien");
+}
+
+class Guru implements Pekerja {
+  void bekerja() => print("Guru mengajar");
+}
+
+// 4. Multiple Implements
+class Komputer { void komputasi() => print("Komputasi"); }
+class Kamera { void foto() => print("Foto"); }
+class Telepon { void telepon() => print("Telepon"); }
+
+class Tablet implements Komputer, Kamera, Telepon {
+  void komputasi() => print("Tablet komputasi");
+  void foto() => print("Tablet foto");
+  void telepon() => print("Tablet telepon");
+}
+
+// 5. MathUtils
+import 'dart:math';
+
+class MathUtils {
+  static int factorial(int n) => n <= 1 ? 1 : n * factorial(n-1);
+
+  static bool isPrime(int n) {
+    if (n < 2) return false;
+    for (int i=2;i<=sqrt(n);i++){
+      if(n%i==0) return false;
+    }
+    return true;
   }
 
+  static double average(List<num> nums) =>
+    nums.reduce((a,b)=>a+b)/nums.length;
+}
+
+// MAIN
+void main() {
+  List<Pekerja> list = [
+    Programmer(),
+    Dokter(),
+    Guru()
+  ];
+
+  for (var p in list) {
+    p.bekerja();
+  }
+
+  print(MathUtils.factorial(5));
+  print(MathUtils.isPrime(7));
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/264d3a72e4c7754e1832d46ed911656e')">Jalankan di DartPad</button>
+  
+</div>
+
+</section>
+
+<section id="challenge">
+
+<h2>Challenge:</h2>
+
+<div class="card">
+Buat sistem dengan:
+<ul>
+<li>Abstract class: MediaPlayer </li>
+<li>Interface: Playable , Pausable</li>
+<li>Class implementasi: AudioPlayer , VideoPlayer</li>
+</ul>
+
+<pre id="code10">
+// Abstract class
+abstract class MediaPlayer {
+  void play();
+  void stop();
+}
+
+// Interface Playable
+abstract class Playable {
+  void play();
+}
+
+// Interface Pausable
+abstract class Pausable {
+  void pause();
+}
+
+// Class AudioPlayer
+class AudioPlayer extends MediaPlayer implements Playable, Pausable {
+  @override
+  void play() {
+    print("Audio diputar");
+  }
+
+  @override
+  void pause() {
+    print("Audio dijeda");
+  }
+
+  @override
   void stop() {
-    print('Car stopped!');
+    print("Audio dihentikan");
   }
 }
-</code></pre>
-<a href="https://dartpad.dev/ec0b7406761a512ab4dd05ea42c8f90c" target="_blank">
-<button class="run">Run Code</button>
-</a>
-</div>
-<iframe src="https://dartpad.dev/ec0b7406761a512ab4dd05ea42c8f90c"></iframe>
-</div>
-</div>
 
-<div class="section" id="constructor">
-<h2>2. Constructor</h2>
-<div class="flex swap">
-<div class="code-box">
-<pre><code>
-Car(this.model, this.color);
-</code></pre>
-<a href="https://dartpad.dev/bdc56ffa40b7eea63abfc2030b587a4c" target="_blank">
-<button class="run">Run Code</button>
-</a>
-</div>
-<iframe src="https://dartpad.dev/bdc56ffa40b7eea63abfc2030b587a4c"></iframe>
-</div>
-</div>
+// Class VideoPlayer
+class VideoPlayer extends MediaPlayer implements Playable, Pausable {
+  @override
+  void play() {
+    print("Video diputar");
+  }
 
-<div class="section" id="validasi">
-<h2>3. Validasi Data</h2>
-<div class="flex">
-<div class="code-box">
-<pre><code>
-if (ipk < 0.0 || ipk > 4.0) {
-  throw ArgumentError('IPK harus 0.0 - 4.0');
+  @override
+  void pause() {
+    print("Video dijeda");
+  }
+
+  @override
+  void stop() {
+    print("Video dihentikan");
+  }
 }
-</code></pre>
-<a href="https://dartpad.dev/c68517512487cf565f6e3691113ed8a7" target="_blank">
-<button class="run">Run Code</button>
-</a>
-</div>
-<iframe src="https://dartpad.dev/c68517512487cf565f6e3691113ed8a7"></iframe>
-</div>
-</div>
 
-<div class="section" id="encapsulation">
-<h2>4. Encapsulation</h2>
-<div class="flex swap">
-<div class="code-box">
-<pre><code>
-String _name;
-String getName() => _name;
-</code></pre>
-<a href="https://dartpad.dev/23a0b5308e42a5af5b7712c426da6cf3" target="_blank">
-<button class="run">Run Code</button>
-</a>
-</div>
-<iframe src="https://dartpad.dev/23a0b5308e42a5af5b7712c426da6cf3"></iframe>
-</div>
-</div>
+// Main
+void main() {
+  MediaPlayer audio = AudioPlayer();
+  MediaPlayer video = VideoPlayer();
 
-<div class="section" id="named">
-<h2>5. Named Parameter</h2>
-<div class="flex">
-<div class="code-box">
-<pre><code>
-Produk({
-  required this.id,
-  required this.nama,
-  required this.harga,
-});
-</code></pre>
-<a href="https://dartpad.dev/074198f7555c208bbd052b31be794bf3" target="_blank">
-<button class="run">Run Code</button>
-</a>
-</div>
-<iframe src="https://dartpad.dev/074198f7555c208bbd052b31be794bf3"></iframe>
-</div>
-</div>
+  audio.play();
+  audio.stop();
+
+  video.play();
+  video.stop();
+}
+</pre>
+
+<button class="btn" onclick="openDartpad('https://dartpad.dev/09e738332a29fe24120384792dccab84')">Jalankan di DartPad</button>
 
 </div>
 
-<footer>
-  © 2026 - Laporan OOP Dart | Teknik Informatika
-</footer>
+</section>
+
+</div>
+
+<div id="modal" class="modal">
+
+<div class="modal-content">
+
+<div class="modal-header">
+<h3>DartPad</h3>
+<span onclick="closeModal()">✖</span>
+</div>
+
+<iframe id="dartpadFrame" style="width:100%;height:100%;"></iframe>
+
+</div>
+
+</div>
 
 <script>
-function toggleMode(){
-  document.body.classList.toggle("dark");
+
+function openDartpad(link){
+  const autoRunLink = link.includes('?')
+    ? link + '&run=true&split=50'
+    : link + '?run=true&split=50';
+
+  document.getElementById("dartpadFrame").src = autoRunLink;
+  document.getElementById("modal").style.display = "flex";
 }
 
-const sections=document.querySelectorAll(".section");
-window.addEventListener("scroll",()=>{
-  sections.forEach(sec=>{
-    const top=sec.getBoundingClientRect().top;
-    if(top<window.innerHeight-100){
-      sec.classList.add("show");
-    }
-  });
+function closeModal(){
+
+document.getElementById("modal").style.display="none";
+
+}
+
+function toggleMenu(){
+
+document.querySelector(".sidebar").classList.toggle("active");
+
+}
+
+function searchMenu(input){
+
+let filter=input.value.toLowerCase();
+
+document.querySelectorAll(".sidebar a").forEach(link=>{
+
+let text=link.innerText.toLowerCase();
+
+link.style.display=text.includes(filter)?"block":"none";
+
 });
+
+}
+
+window.onscroll=function(){
+
+let winScroll=document.documentElement.scrollTop;
+let height=document.documentElement.scrollHeight-document.documentElement.clientHeight;
+
+let scrolled=(winScroll/height)*100;
+
+document.getElementById("progress").style.width=scrolled+"%";
+
+}
+
 </script>
 
 </body>
 </html>
+
+
+
+ 
